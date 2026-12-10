@@ -8,7 +8,30 @@
 <body>
     <main>
         <h1>WorthSpan</h1>
-        <p>Search for a publicly traded company</p>
+        <p>Search for a publicly traded company by name or ticker.</p>
+
+        <form method="get" action="{{ url_for('home') }}">
+            <label for="q">Company name or ticker</label>
+            <input
+                type="search"
+                id="q"
+                name="q"
+                value="{{ query }}"
+                placeholder="e.g. Apple or AAPL"
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        {% if results %}
+            <h2>Search results</h2>
+            <ul>
+                {% for ticker, name in results %}
+                    <li>{{ name }} ({{ ticker }})</li>
+                {% endfor %}
+            </ul>
+        {% elif query %}
+            <p>No matching company in the sample list.</p>
+        {% endif %}
     </main>
 </body>
 </html>
